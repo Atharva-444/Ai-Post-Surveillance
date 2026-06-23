@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.idea/
+
+# Virtual env
+venv/
+.venv/
+
+# Generated outputs
+outputs/
+
+# Model files
+*.pt
+*.h5
+*.weights
+
+# Large files
+*.mp4
+*.avi

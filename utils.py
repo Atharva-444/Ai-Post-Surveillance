@@ -42,12 +42,12 @@ def generate_report(video_path, faces_data, gait_data, activity_data):
         # Gait Analysis Section
         f.write("\n## Gait Analysis Results\n\n")
         if len(gait_data) > 0:
-            f.write("| Person ID | Average Step Length | Height | Shoulder Width | Additional Metrics |\n")
-            f.write("|-----------|---------------------|--------|---------------|-------------------|\n")
+            f.write("| Person ID | Image | Average Step Length | Height | Shoulder Width | Additional Metrics |\n")
+            f.write("|-----------|-------|---------------------|--------|---------------|-------------------|\n")
             for person in gait_data:
                 metrics = ', '.join([f"{k}: {v}" for k, v in person['metrics'].items()])
                 f.write(
-                    f"| {person['person_id']} | {person['step_length']} | {person['height']} | {person['shoulder_width']} | {metrics} |\n")
+                    f"| {person['person_id']} |![Person](file://{person['image_path']}) | {person['step_length']} | {person['height']} | {person['shoulder_width']} | {metrics} |\n")
         else:
             f.write("No gait analysis data available.\n\n")
 
